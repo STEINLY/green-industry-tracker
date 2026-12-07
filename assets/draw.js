@@ -331,8 +331,9 @@ dash.draw('map', {
       x.setAttribute('aria-label', 'Close');
       x.onclick = (ev) => { ev.stopPropagation(); m.hidePop(); };
       const kids = [x, RN.el('b', null, i.name)];
-      kids.push(line(i.kind === 'region' ? 'Admin level 1 · ' + (cname[i.iso3] || i.iso3) : (i.iso3.charAt(0) === 'x' ? 'Disputed area' : 'Admin level 0')));
-      kids.push(line(n === 1 ? '1 project in this selection' : n + ' projects in this selection'));
+      if (i.kind === 'region') kids.push(line(cname[i.iso3] || i.iso3));
+      else if (i.iso3.charAt(0) === 'x') kids.push(line('Disputed area'));
+      if (n > 0) kids.push(line(n === 1 ? '1 project' : n + ' projects'));
       if (amt > 0) kids.push(line(fmtAmt(amt)));
       if (i.iso3.charAt(0) !== 'x') {
         const on = i.kind === 'region' ? pp.region === i.key : (pp.country === i.iso3 && !pp.region);
