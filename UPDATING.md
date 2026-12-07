@@ -59,6 +59,13 @@ GitHub Pages republishes within a few minutes.
 
 - Write evidence and summaries in your own words, in one or two sentences. Never paste text from
   the source. Always include the source name and the article URL.
+- Read every article to the end. Speeches, conference reports and company results often name
+  several projects in passing (a solar plant, a hydro rehabilitation, a wind prospect): record
+  each named project with a capacity, place or developer as its own project, and the rest of the
+  article's news (policy, regulation, targets) as updates. Before saving, list the projects and
+  facts in each article you used and check that each one is in the data.
+- When an article mentions a known project briefly, search for its name to fill in the site,
+  developer, financier and earlier milestones from the original sources.
 - Only include projects in Africa and in the eight sectors below. Leave out rumours with no named
   project, developer or place.
 - Every value must come from a source. Use null when the source does not say.
@@ -76,7 +83,7 @@ GitHub Pages republishes within a few minutes.
 | `name` | Short project name |
 | `sector` | Renewable energy · Green fuels and hydrogen · Mineral processing · Agro-processing · Agri inputs and fertiliser · E-mobility · Low-carbon cement · Clean cooking manufacturing |
 | `technology` | Free text, e.g. "Solar PV with storage", "Onshore wind", "Green ammonia", "Lithium sulphate" |
-| `resource` | Solar · Wind · Geothermal · Biomass · Mining and minerals · Not applicable |
+| `resource` | Solar · Wind · Geothermal · Hydro · Biomass · Mining and minerals · Not applicable |
 | `iso3`, `place` | Country code (ISO 3166-1 alpha-3) and the place as the source names it, e.g. "Near Parys, Free State" |
 | `lat`, `lon`, `precision` | See step 4. `precision` is Site · Locality · Admin level 1 · Admin level 0 |
 | `stage` | Announced · Agreement signed · Feasibility or design (also tenders) · Financing approved · Final investment decision (also financial close) · Construction · Operating · Stalled or cancelled |
