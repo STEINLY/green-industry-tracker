@@ -1,0 +1,28 @@
+:root{
+  --color-fg:#1f1e1d;--color-bg:#f7f6f2;--color-panel:#ffffff;--color-fg-muted:#66655f;--color-border-line:#e2e0d8;
+  --color-warn:#c27c0e;--color-bad:#b3261e;
+  --cds-gap-sm:8px;--cds-gap-md:14px;--cds-pad-sm:6px;--cds-pad-md:10px;--cds-pad-lg:16px;--cds-radius:8px;
+  --cds-font-size-caption:12.5px;--cds-font-size-body:14px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-font-weight-medium:600;
+  --cds-surface-popover:#ffffff;--cds-border:#d6d3c8;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.12);--cds-text-secondary:#5c5b56;
+  --cds-chart-grid:#ebe9e3;--cds-chart-axis:#b4b1a7;
+  --font-anthropic-sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-anthropic-serif:Georgia,'Times New Roman',serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --color-fg:#ecebe6;--color-bg:#1b1b1a;--color-panel:#252524;--color-fg-muted:#a6a49c;--color-border-line:#3a3a38;
+    --cds-surface-popover:#2c2c2b;--cds-border:#454542;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.5);--cds-text-secondary:#b9b7af;
+    --cds-chart-grid:#333331;--cds-chart-axis:#6c6b66;color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:14px}
+.page{max-width:1440px;margin:0 auto;padding:20px 20px 32px}
+.dash-select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);color:var(--color-fg);max-width:100%}
+.dash-select:focus-visible,.rn-btn:focus-visible,.rn-seg:focus-visible,.rn-link:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.dash-skeleton{min-height:1.1em;border-radius:4px;background:linear-gradient(90deg,var(--cds-chart-grid) 25%,var(--color-border-line) 50%,var(--cds-chart-grid) 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.dash-skeleton{animation:none}}
+.site-foot{margin-top:24px;padding-top:12px;border-top:1px solid var(--color-border-line);font-size:12px;color:var(--color-fg-muted);line-height:1.5}
+.site-foot a{color:inherit}

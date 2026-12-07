@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green industrial announcements in Africa</title>
+<meta name="description" content="Renewable energy and green-industry project announcements across Africa, mapped and updated weekly from public news.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page">
+<div class='rn'>
+<header class='rn-top' id='overview'>
+<div><h1 class='rn-title'>Green industrial announcements in Africa: pipeline and opportunity</h1>
+<p class='rn-subt'>Announcements and plans, mapped and counted, with the level of checking shown. <span class='rn-asof' data-draw='asof'></span></p></div>
+<div class='rn-dlbtns'><button type='button' class='rn-btn' data-download>Download selection (CSV)</button><button type='button' class='rn-btn' data-download-geo>Download map points (GeoJSON)</button></div>
+</header>
+<nav class='rn-segs' id='tabs' aria-label='View'>
+<button type='button' class='rn-seg is-on' data-tab='map' aria-pressed='true'>Map</button><button type='button' class='rn-seg' data-tab='profile'>Country profile</button><button type='button' class='rn-seg' data-tab='time'>Time and delivery</button><button type='button' class='rn-seg' data-tab='actors'>Actors</button><button type='button' class='rn-seg' data-tab='records'>Records</button><button type='button' class='rn-seg' data-tab='news'>News updates</button><button type='button' class='rn-seg' data-tab='quality'>Data quality</button>
+</nav>
+<button type='button' class='rn-btn rn-ftoggle' data-draw='ftoggle' aria-controls='filters' aria-expanded='false'></button>
+<div class='rn-layout'>
+<aside class='rn-card rn-side' id='filters' aria-label='Filters'>
+<label class='rn-lab' for='f-lens'>View</label>
+<select id='f-lens' class='dash-select' data-lensselect aria-label='View'><option value='all'>All activity</option><option value='clusters'>Emerging clusters</option><option value='bottlenecks'>Bottlenecks</option><option value='gaps'>Plan gaps</option></select>
+<p class='rn-lensnote' data-lenspanel='clusters' hidden>Places with two or more projects and at least one beyond announcement.</p>
+<p class='rn-lensnote' data-lenspanel='bottlenecks' hidden>Projects reporting a grid, transport, finance, supply or permitting constraint, a slipped date, or a stall.</p>
+<p class='rn-lensnote' data-lenspanel='gaps' hidden>National targets set against the projects in this tracker.</p>
+<label class='rn-lab' for='f-country'>Country</label>
+<select id='f-country' class='dash-select' data-draw='f-country' aria-label='Country'></select>
+<label class='rn-lab' for='f-sector'>Sector</label>
+<select id='f-sector' class='dash-select' data-arrselect='sector' aria-label='Sector'><option value=''>All sectors</option><option value='Renewable energy'>Renewable energy</option><option value='Green fuels and hydrogen'>Green fuels and hydrogen</option><option value='Mineral processing'>Mineral processing</option><option value='Agro-processing'>Agro-processing</option><option value='Agri inputs and fertiliser'>Agri inputs and fertiliser</option><option value='E-mobility'>E-mobility</option><option value='Low-carbon cement'>Low-carbon cement</option><option value='Clean cooking manufacturing'>Clean cooking manufacturing</option></select>
+<label class='rn-lab' for='f-resource'>Resource</label>
+<select id='f-resource' class='dash-select' data-arrselect='resource' aria-label='Resource'><option value=''>All resources</option><option value='Solar'>Solar</option><option value='Wind'>Wind</option><option value='Geothermal'>Geothermal</option><option value='Biomass'>Biomass</option><option value='Mining and minerals'>Mining and minerals</option><option value='Not applicable'>Not applicable</option></select>
+<label class='rn-lab' for='f-stage'>Stage</label>
+<select id='f-stage' class='dash-select' data-arrselect='stage' aria-label='Stage'><option value=''>All stages</option><option value='Announced'>Announced</option><option value='Agreement signed'>Agreement signed</option><option value='Feasibility or design'>Feasibility or design</option><option value='Financing approved'>Financing approved</option><option value='Final investment decision'>Final investment decision</option><option value='Construction'>Construction</option><option value='Operating'>Operating</option><option value='Stalled or cancelled'>Stalled or cancelled</option></select>
+<label class='rn-lab' for='f-finance'>Finance</label>
+<select id='f-finance' class='dash-select' data-arrselect='finance' aria-label='Finance'><option value=''>Any finance status</option><option value='Sought'>Sought</option><option value='Pledged'>Pledged</option><option value='Approved'>Approved</option><option value='Disbursed'>Disbursed</option><option value='Closed'>Closed</option><option value='Not stated'>Not stated</option></select>
+<label class='rn-lab' for='f-actor'>Actor</label>
+<select id='f-actor' class='dash-select' data-draw='f-actor' aria-label='Actor'></select>
+<button type='button' class='rn-btn' data-reset>Reset</button>
+</aside>
+<main class='rn-main'>
+<div class='rn-active' data-draw='active' aria-label='Active filters'></div>
+<section class='rn-kpis' id='kpis' aria-label='Headline counts'>
+<div class='rn-tile'><b class='rn-num dash-skeleton' data-draw='kpi' data-field='projects'></b><span>Projects</span><small class='rn-delta' data-draw='kpi-new'></small></div>
+<div class='rn-tile'><b class='rn-num dash-skeleton' data-draw='kpi' data-field='countries'></b><span>Countries</span></div>
+<div class='rn-tile'><b class='rn-num dash-skeleton' data-draw='kpi' data-field='past_announcement'></b><span>Beyond announcement</span></div>
+<div class='rn-tile'><b class='rn-num dash-skeleton' data-draw='kpi' data-field='delayed'></b><span>Delayed</span></div>
+</section>
+<section class='rn-card rn-detail' id='rn-detail' hidden>
+<div class='rn-dhead'><span class='rn-lab'>Project</span><button type='button' class='rn-btn' data-close>Close</button></div>
+<div data-draw='detail'></div>
+</section>
+<section data-panel='map' id='map'>
+<div class='rn-mapgrid'>
+<div class='rn-col'>
+<div class='rn-card' id='map-card'>
+<div class='rn-map dash-skeleton' data-draw='map'></div>
+<div class='rn-legend' data-draw='legend'></div>
+<p class='rn-note'>Zoomed out, projects are grouped by country: the number is how many located projects it has, and the ring shows their sectors in the same colours as the dots. Click a group to select that country and zoom in to its projects, or zoom in by hand; once zoomed in, shading switches from countries to regions (admin level 1), and only regions with projects are shaded. Dot colour shows the sector and dot size shows power capacity in MW; other units get a fixed size. A dotted outline means the location is approximate: the source named only a town or region, so the dot sits at its centre. Click a country or region to see its name and to filter everything to it; click a dot for its stage history, or pick from a list where dots overlap. Darker shading means more activity. Records located only to a country count in the shading but are not drawn. Scroll or use the buttons to zoom; drag to pan.</p>
+<p class='rn-note'>Boundaries: FAO. 2024. Global Administrative Unit Layers (GAUL). [Accessed on 7 December 2026]. <a href='https://data.apps.fao.org/?lang=en' target='_blank' rel='noopener'>https://data.apps.fao.org/?lang=en</a>. Licence: <a href='https://creativecommons.org/licenses/by/4.0/' target='_blank' rel='noopener'>CC-BY-4.0</a>. Simplified to about 5 km for display. Boundaries do not imply any opinion on the legal status of any country or territory; disputed areas are shown as GAUL draws them.</p>
+</div>
+<div class='rn-card' id='clusters-card' data-lenspanel='clusters' hidden>
+<h2>Emerging clusters: where activity is gathering</h2>
+<div class='rn-tw'><table class='rn-table'>
+<thead><tr><th>Place</th><th class='num'>Projects</th><th class='num'>Beyond announcement</th><th class='num'>Actors</th><th>Sectors</th></tr></thead>
+<tbody data-draw='clusters'></tbody>
+</table></div>
+</div>
+<div class='rn-card' id='bottlenecks-card' data-lenspanel='bottlenecks' hidden>
+<h2>Bottlenecks: constraints, delays and stalls</h2>
+<div class='rn-tw'><table class='rn-table'>
+<thead><tr><th>Project</th><th>Place</th><th>Stage</th><th>Constraint reported</th><th>Delivery</th></tr></thead>
+<tbody data-draw='bottlenecks'></tbody>
+</table></div>
+</div>
+<div class='rn-card' id='gaps-card' data-lenspanel='gaps' hidden>
+<h2>Plan gaps: targets against tracked projects</h2>
+<p class='rn-note'>Read with care: only projects that appeared in the news since 4 September 2026 are counted, not capacity already built, so each gap looks larger than it really is. Share and policy targets cannot be compared with capacity.</p>
+<div class='rn-tw'><table class='rn-table'>
+<thead><tr><th>Country</th><th>Sector</th><th class='num'>Target</th><th>Unit</th><th class='num'>Construction or operating</th><th class='num'>Earlier pipeline</th><th>Status</th><th>Note</th></tr></thead>
+<tbody data-draw='gaps'></tbody>
+</table></div>
+</div>
+<div class='rn-card' id='timeline'>
+<h2>Timeline: latest news and planned completion</h2>
+<div class='rn-two'>
+<div><h3>Latest evidence by month</h3><div class='rn-bars dash-skeleton' data-draw='b-month'></div></div>
+<div><h3>Latest planned completion</h3><div class='rn-bars dash-skeleton' data-draw='b-completion'></div></div>
+</div>
+</div>
+</div>
+<div class='rn-col'>
+<div class='rn-card' id='summary'>
+<h2>For this selection: <span data-draw='place-name'></span></h2>
+<p class='rn-seldesc' data-draw='sel-desc'></p>
+<dl class='rn-dl'>
+<dt>Projects</dt><dd class='dash-skeleton' data-draw='kpi' data-field='projects'></dd>
+<dt>Countries</dt><dd class='dash-skeleton' data-draw='kpi' data-field='countries'></dd>
+<dt>Power capacity (MW)</dt><dd class='dash-skeleton' data-draw='kpi' data-field='mw_total'></dd>
+<dt>Stated amount (US$m)</dt><dd class='dash-skeleton' data-draw='kpi' data-field='usd_total'></dd>
+<dt>Plans and targets</dt><dd class='dash-skeleton' data-draw='kpi' data-field='plans'></dd>
+<dt>Capacity not stated</dt><dd class='dash-skeleton' data-draw='kpi' data-field='capacity_missing'></dd>
+<dt>Located only to a country</dt><dd class='dash-skeleton' data-draw='kpi' data-field='region_unknown'></dd>
+</dl>
+<h3 class='rn-sub'>Latest news in this selection</h3>
+<ol class='rn-latest' data-draw='sel-latest'></ol>
+</div>
+<div class='rn-card' id='pipeline'><h2>Pipeline by stage</h2><div class='rn-bars dash-skeleton' data-draw='b-stage'></div></div>
+<div class='rn-card' id='capacity'><h2>Power capacity by stage (MW)</h2><div class='rn-bars dash-skeleton' data-draw='b-mw'></div><p class='rn-note'>Stages are not added together.</p></div>
+<div class='rn-card' id='finance'><h2>Stated amount by finance status (US$m)</h2><div class='rn-bars dash-skeleton' data-draw='b-fin'></div><p class='rn-note'>Projects without a stated amount add nothing. Large unverified announcements can dominate a bar; open the Records tab to see them.</p></div>
+</div>
+</div>
+</section>
+<section data-panel='profile' id='profile' hidden>
+<div class='rn-col'>
+<div class='rn-card'><p class='rn-sum' data-profile='africa'>Choose a country on the left to see its profile. Showing all of Africa.</p><p class='rn-sum' data-profile='country' hidden>Profile for <b data-draw='place-name'></b>, with the other filters on the left applied.</p></div>
+<div class='rn-two'>
+<div class='rn-card'><h2>Sectors</h2><div class='rn-bars dash-skeleton' data-draw='b-sector'></div></div>
+<div class='rn-card'><h2>Main developers</h2><div class='rn-bars dash-skeleton' data-draw='b-dev'></div></div>
+</div>
+<div class='rn-card'><h2>Plans against projects</h2><p class='rn-note'>Counts only projects in this tracker, not each country's full fleet.</p>
+<div class='rn-tw'><table class='rn-table'>
+<thead><tr><th>Country</th><th>Sector</th><th class='num'>Target</th><th>Unit</th><th class='num'>Construction or operating</th><th class='num'>Earlier pipeline</th><th>Status</th><th>Note</th></tr></thead>
+<tbody data-draw='gaps'></tbody>
+</table></div></div>
+</div>
+</section>
+<section data-panel='time' id='time' hidden>
+<div class='rn-col'>
+<div class='rn-two'>
+<div class='rn-card'><h2>Latest planned completion</h2><div class='rn-bars dash-skeleton' data-draw='b-completion'></div></div>
+<div class='rn-card'><h2>Latest evidence by month</h2><div class='rn-bars dash-skeleton' data-draw='b-month'></div></div>
+</div>
+<div class='rn-card'><h2>Delayed projects</h2>
+<div class='rn-tw'><table class='rn-table'>
+<thead><tr><th>Project</th><th class='num'>First planned</th><th class='num'>Now planned</th><th>Constraint reported</th></tr></thead>
+<tbody data-draw='delayed'></tbody>
+</table></div></div>
+</div>
+</section>
+<section data-panel='actors' id='actors' hidden>
+<div class='rn-card'><h2>Who does what, where</h2>
+<div class='rn-tw'><table class='rn-table'>
+<thead><tr><th>Actor</th><th>Type</th><th class='num'>As developer</th><th class='num'>As financier</th><th>Countries</th></tr></thead>
+<tbody data-draw='actors'></tbody>
+</table></div></div>
+</section>
+<section data-panel='records' id='records' hidden>
+<div class='rn-card'><h2><span data-draw='kpi' data-field='projects'></span> records</h2>
+<div class='rn-tw'><table class='rn-table'>
+<thead><tr><th>Project</th><th>Sector</th><th>Place</th><th>Stage</th><th class='num'>Size</th><th class='num'>US$m</th><th>Check</th></tr></thead>
+<tbody data-draw='records'></tbody>
+</table></div></div>
+</section>
+<section data-panel='news' id='news' hidden>
+<div class='rn-card'><h2>News updates</h2><p class='rn-note'>News without a single project location: tenders, budgets, finance facilities, policy and market data. Filtered by the sectors and country chosen on the left.</p>
+<ol class='rn-feed' data-draw='updates'></ol></div>
+</section>
+<section data-panel='quality' id='quality' hidden>
+<div class='rn-col'>
+<div class='rn-card'><h2>Human sampling by round</h2><p class='rn-sum'>No records have been human checked yet, so there are no rounds to show. The rule that will apply: check 50% of new records in the first round, then lower the share each round once material errors stay at or below 5% of the sample, with at least 60 records a round (or all if fewer).</p></div>
+<div class='rn-four'>
+<div class='rn-card'><h2>Missing fields</h2><div class='rn-bars dash-skeleton' data-draw='dq-missing'></div></div>
+<div class='rn-card'><h2>Location precision</h2><div class='rn-bars dash-skeleton' data-draw='dq-precision'></div></div>
+<div class='rn-card'><h2>Source type</h2><div class='rn-bars dash-skeleton' data-draw='dq-source'></div></div>
+<div class='rn-card'><h2>Confidence</h2><div class='rn-bars dash-skeleton' data-draw='dq-confidence'></div></div>
+<div class='rn-card'><h2>Level of checking</h2><div class='rn-bars dash-skeleton' data-draw='dq-check'></div><p class='rn-note'>AI checked: Claude compared the record with its sources. Human verified: a LOCAN reviewer has confirmed it.</p></div>
+</div>
+<details class='rn-about' id='about'><summary>How this is compiled</summary>
+<p>Claude searches trade press, company, financier and government sources for announcements in eight green-industry sectors across Africa, starting from 4 September 2026 and updated every week, then writes each project's evidence in its own words with a link to the source. Coverage is strongest for renewable energy; the other sectors have fewer items in the news.</p>
+<p>Tenders and procurement count as Feasibility or design; a financial close counts as Final investment decision. Finance status is Closed after a financial close or signed loans, Approved after a lender approval or grant award, and Not stated when the source gives nothing.</p>
+<p>Coordinates are placed at the plant site, the named town (Locality) or the centre of a region when that is all the source gives; records with only a country are counted but not drawn. Countries and regions are checked against FAO GAUL 2024 boundaries (level 1), not the simplified outlines drawn on the map, so a coastal point can sit just off the drawn coast. GAUL maps Western Sahara as one unit with no regions. Confidence reflects how specific and how official the sources are.</p>
+<p>Capacities use the units the sources give (MW, kt/year, units/year) and are never added across units. Plan gaps compare MW targets with MW in this tracker only.</p>
+</details>
+</div>
+</section>
+</main>
+</div>
+<footer class='site-foot'>Compiled by Claude from public news sources and updated weekly. Every record links to its sources; check them before relying on a figure. Boundaries © FAO GAUL 2024, CC BY 4.0. <span data-draw='asof'></span></footer>
+</div>
+</div>
+<script src="assets/d3.min.js"></script>
+<script src="assets/runtime.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/draw.js"></script>
+</body>
+</html>
