@@ -231,7 +231,7 @@ dash.draw('map', {
       pop.style.top = top + 'px';
     };
     M.hidePop = () => { pop.hidden = true; M.popInfo = null; M.popAt = null; M.selKey = null; M.restyle(); };
-    const zoom = d3.zoom().scaleExtent([1, 16]).on('zoom', (ev) => {
+    const zoom = d3.zoom().scaleExtent([1, 40]).on('zoom', (ev) => {
       M.state.k = ev.transform.k;
       M.state.t = ev.transform;
       g.attr('transform', ev.transform);
@@ -546,8 +546,8 @@ dash.draw('map', {
     } else if (zchanged) {
       const rf = pp.region ? a1.find((f) => f.properties.key === pp.region) : null;
       const cf = pp.country ? feat[pp.country] : null;
-      if (rf) zoomBox(path.bounds(rf), 10);
-      else if (cf) zoomBox(path.bounds(cf), 8);
+      if (rf) zoomBox(path.bounds(rf), 40);
+      else if (cf) zoomBox(path.bounds(cf), 24);
       else m.svg.transition().duration(600).call(m.zoom.transform, d3.zoomIdentity);
     }
     m.lastZ = zkey;
