@@ -81,7 +81,8 @@ dash.draw('ftoggle', (b) => {
 dash.draw('asof', (el) => {
   const k = dash.data('kpi');
   if (k.status !== 'ok' || !k.data || !k.data[0]) return;
-  el.textContent = k.data[0].asof ? 'News up to ' + window.RN.date(k.data[0].asof) + '.' : '';
+  const a = k.data[0].asof;
+  el.textContent = a ? 'News from 4 Sep' + (String(a).slice(0, 4) === '2026' ? '' : ' 2026') + ' to ' + window.RN.date(a) + '.' : '';
 });
 
 dash.draw('kpi-new', (el) => {
