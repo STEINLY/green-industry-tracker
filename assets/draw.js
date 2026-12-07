@@ -198,9 +198,13 @@ dash.draw('map', {
       const zin = k >= 2.5;
       gBase.selectAll('path').style('stroke-width', (f) => ((M.selKey === f.properties.iso3 ? 2 : (zin ? 1.1 : 0.6)) / k) + 'px')
         .style('stroke', (f) => M.selKey === f.properties.iso3 ? 'var(--color-fg)' : (zin ? 'var(--color-fg-muted)' : 'var(--cds-chart-axis)'));
-      const foc = M.focus();
-      const ff = foc && M.featOf ? M.featOf(foc) : null;
-      gFocus.selectAll('path').data(ff ? [ff] : [], (f) => f.properties.iso3).join((en) => en.append('path').attr('d', M.path))
+      // the bold outline follows the most specific selection: a clicked unit, then the region filter, then the country
+      let ff = null;
+      const regKey = (M.selKey && M.selKey.indexOf('|') > 0) ? M.selKey : (M.filterRegion || '');
+      if (regKey && M.regionOf) ff = M.regionOf(regKey);
+      else if (M.selKey && M.featOf) ff = M.featOf(M.selKey);
+      if (!ff) { const foc = M.focus(); ff = foc && M.featOf ? M.featOf(foc) : null; }
+      gFocus.selectAll('path').data(ff ? [ff] : [], (f) => f.properties.key || f.properties.iso3).join((en) => en.append('path').attr('d', M.path))
         .style('fill', 'none').style('stroke', 'var(--color-fg)').style('stroke-width', (2.6 / k) + 'px')
         .style('stroke-linejoin', 'round').style('pointer-events', 'none');
       const lines = Boolean(M.state.lvl1);
@@ -304,6 +308,7 @@ dash.draw('map', {
     const fmtAmt = (v) => 'US$' + d3.format(',.4~r')(v) + 'm stated';
     const pp = dash.params();
     m.filterIso = pp.country || '';
+    m.filterRegion = pp.region || '';
     m.popFill = () => {
       const i = m.popInfo;
       if (!i) return;
@@ -363,6 +368,9 @@ dash.draw('map', {
       .style('fill', 'var(--color-fg)').style('cursor', 'pointer').style('pointer-events', 'all')
       .on('click', (ev, f) => openPop(ev, {kind: 'country', key: f.properties.iso3, iso3: f.properties.iso3, name: f.properties.name}));
     const a1 = B.status === 'ok' ? B.data.map((r) => ({type: 'Feature', properties: {key: r.iso3 + '|' + r.name, iso3: r.iso3, name: r.name}, geometry: geom(r)})) : [];
+    const a1m = {};
+    a1.forEach((f) => { a1m[f.properties.key] = f; });
+    m.regionOf = (k) => a1m[k] || null;
     m.gAdm.selectAll('path').data(a1, (f) => f.properties.key).join('path').attr('d', path)
       .style('fill', 'var(--color-fg)').style('cursor', 'pointer')
       .on('click', (ev, f) => openPop(ev, {kind: 'region', key: f.properties.key, iso3: f.properties.iso3, name: f.properties.name}));
