@@ -109,6 +109,7 @@
 {"actor":"Yakadam Energy","actor_type":"Private company","as_developer":1,"as_financier":0,"countries":"Ghana"},
 {"actor":"Yellow River Corporation","actor_type":"Private company","as_developer":1,"as_financier":0,"countries":"Zimbabwe"},
 {"actor":"ZCCM-IH","actor_type":"State-owned company","as_developer":1,"as_financier":0,"countries":"Zambia"},
+{"actor":"Zambezi River Authority","actor_type":"Government","as_developer":1,"as_financier":0,"countries":"Zambia"},
 {"actor":"Zambia Government","actor_type":"Government","as_developer":1,"as_financier":0,"countries":"Democratic Republic of the Congo"},
 {"actor":"Zheli Mining","actor_type":"Private company","as_developer":1,"as_financier":0,"countries":"Zimbabwe"}
 ]
