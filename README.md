@@ -12,6 +12,8 @@ Africa, mapped from public news and updated weekly.
   location, actors, national targets, and boundaries.
 - `scripts/build.py`: validates the data after an update and fills in derived fields.
 - `UPDATING.md`: the weekly update procedure and the field reference.
+- `logs/runs.md`: what each update run searched and changed.
+- `RETROSPECTIVE.md` (while present): a one-off sweep the next update run carries out.
 
 ## Run it locally
 

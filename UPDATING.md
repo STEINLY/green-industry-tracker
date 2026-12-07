@@ -20,40 +20,69 @@ GitHub Pages republishes within a few minutes.
 
 ## Steps
 
+0. **Check for a one-off job.** If `RETROSPECTIVE.md` exists in the repository root, do that job
+   as well, following its instructions, before or after the weekly window. Do the weekly
+   window first if time is short.
 1. **Find the window.** Read `data/meta.json`: `news_up_to` is the newest date already covered.
-   Search news from that date up to today.
-2. **Search.** For each of the eight sectors, search for African project news in the window:
-   new announcements, agreements, tenders, financing, final investment decisions, construction
-   starts, commissioning, delays, cancellations. Use several searches per sector (by sector and
-   technology, by the largest markets, and by major developers and lenders already in
-   `data/actors.json`). Prefer original sources: government, company, development-finance and
-   lender releases, then established trade press (pv magazine, ESI Africa, Energy Capital &
-   Power, Reuters, Bloomberg, Hydrogen Insight, Mining Weekly and similar).
-3. **Match before adding.** For each item, check whether the project is already in
+   Search news from that date up to today. Read the last entry in `logs/runs.md` to see what the
+   previous run covered and what it flagged for follow-up.
+2. **Search thoroughly.** Missing projects is the main failure to avoid. Work through all four
+   sweeps below and keep a note of what you searched; it goes in the run log (step 7).
+   - **Sector sweep.** For each of the eight sectors, at least three searches: the sector with
+     "Africa" and the month, each main technology in it (solar, wind, geothermal, hydro, battery
+     storage, green hydrogen/ammonia, lithium, copper, cobalt, nickel, manganese and graphite
+     processing, fertiliser, agro-processing, EV and e-bus assembly, cement, cookstoves), and the
+     key stage words (tender, financial close, groundbreaking, commissioning, PPA, MoU).
+   - **Country sweep.** Search every African country that already has projects in
+     `data/projects.json`, plus Egypt, Morocco, Algeria, Tunisia, South Africa, Nigeria, Ghana,
+     Côte d'Ivoire, Senegal, Kenya, Ethiopia, Tanzania, Uganda, Rwanda, Zambia, Zimbabwe,
+     Mozambique, Namibia, Botswana, Angola, DR Congo, Cameroon, Mauritania and Madagascar, every
+     week (for example "<country> solar MW", "<country> renewable energy project",
+     "<country> green hydrogen", "<country> mining processing plant"). Cover the remaining
+     countries over a four-week rotation, recording in the run log which ones you did.
+   - **Organisation sweep.** Check the news pages or recent news of the main utilities and
+     agencies (for example KenGen, Eskom, NEA Egypt, MASEN/ONEE, Sonelgaz, ZESCO, ZESA, Ethiopian
+     Electric Power, TANESCO, GDC), the development lenders (AfDB, IFC, World Bank, EBRD, BII,
+     AFD/Proparco, KfW, DFC, Afreximbank, OPEC Fund), and the developers that appear most often in
+     `data/actors.json`. Utility and lender pages list projects that trade press never covers.
+   - **Event sweep.** Search for energy and mining conferences, investment forums, budget
+     speeches and company results in the window (for example "energy conference Africa
+     <month>", "<country> energy summit", "<utility> annual results"). These articles often
+     list several projects in one speech, as the Kenya conference article did.
+3. **Read and extract.** Open each relevant article and read it to the end. Write down every
+   project it names that has a capacity, a place or a developer, and every policy, target or
+   tender it mentions. Then search each project by name to fill in site, developer, financier
+   and earlier milestones from the original sources.
+4. **Match before adding.** For each item, check whether the project is already in
    `data/projects.json` (same country, same site or name, same developer, similar capacity).
    - Already there: add a `history.json` row, and update the project's `stage`, `finance_status`,
      `amount_usd_m`, `capacity`, `latest_completion`, `constraint` or `confidence` if the news
      changes them. Never move `planned_completion`: it is the first date reported. A later date
      goes in `latest_completion`, which marks the project as delayed.
-   - New: add a project row with the next free `project_id` (P079, P080 and so on) and at least
-     one `history.json` row.
+   - New: add a project row with the next free `project_id` and at least one `history.json` row.
    - No single location (a national tender, a budget line, a new law, market statistics): add to
-     `updates.json` with the next free `update_id` (U27, U28 and so on).
-4. **Locate.** Put `lat`/`lon` at the plant site if the source gives it (`precision: "Site"`),
+     `updates.json` with the next free `update_id`.
+5. **Locate.** Put `lat`/`lon` at the plant site if the source gives it (`precision: "Site"`),
    otherwise at the named town (`"Locality"`), otherwise at the centre of the named region
    (`"Admin level 1"`). If only the country is known, use `"Admin level 0"` with `lat`/`lon` null.
    Do not invent a site. Leave `admin1` as it is: `build.py` fills it from the coordinates.
-5. **Build and check.** Run `python3 scripts/build.py`. Fix every ERROR and run it again until it
+6. **Build and check.** Run `python3 scripts/build.py`. Fix every ERROR and run it again until it
    prints `OK`. Read each warning:
    - "new actor without a type": add the right `actor_type` to that name in `data/actors.json`,
      then run again.
    - "possible duplicate": merge the two if they are the same project. Keep the older
      `project_id`, move its history rows over, and delete the other.
    - "point is just off the coast": fine if the place really is on the coast.
-6. **Commit and push** to `main` with a message like
-   `Weekly update to 2026-12-14: 6 new projects, 9 updates`. GitHub Pages republishes the site.
-7. **Report** in a few lines: the window covered, the new projects (name, country, stage), the
-   projects whose stage or finance changed, the new updates, and anything you were unsure of.
+   Before committing, check completeness: for every article you used, confirm each project and
+   fact you listed in step 3 is now in the data.
+7. **Log, commit and push.** Append an entry to `logs/runs.md`: date, window, number of
+   searches, countries covered by the country sweep, organisations checked, what was added and
+   changed, and anything to follow up next week. Commit to `main` with a message like
+   `Weekly update to 2026-12-14: 6 new projects, 9 updates` and push. GitHub Pages republishes the
+   site. On a long job, commit and push after each batch so work is not lost.
+8. **Report** in a few lines: the window covered, the new projects (name, country, stage), the
+   projects whose stage or finance changed, the new updates, which countries were swept, and
+   anything you were unsure of.
 
 ## Rules
 
