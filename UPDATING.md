@@ -16,7 +16,7 @@ GitHub Pages republishes within a few minutes.
 | `data/plans.json` | Rarely | National targets; change only when a new official target is published |
 | `data/meta.json` | No | Written by `build.py` |
 | `data/africa_geo.json`, `data/admin1_geo.json`, `scripts/ref/` | No | FAO GAUL 2024 boundaries (CC BY 4.0) |
-| `index.html`, `assets/` | No, unless asked | The page itself |
+| `index.html`, `assets/` | No, unless asked | The page itself. If you change a file in `assets/`, change the `?v=` tag on its links in `index.html` too, so browsers load the new version |
 
 ## Steps
 
