@@ -74,3 +74,11 @@ organisations checked, what changed, and follow-ups for the next run.
   batteries, Koruson 2; Namibia Diaz wind, Omburu battery, Baynes hydro; Zimbabwe Houyontong, Sunports;
   Liberia Mount Coffee 20 MW solar, Lofa 4 MW; Côte d'Ivoire Kong, Dabakala, Niakaramandougou solar;
   Ethiopia Corbetti and Aluto 10 MW geothermal; Comoros Karthala geothermal; Malawi Lilongwe e-bus plant.
+
+## 2026-12-08 · runbook change (requested by the owner)
+- Country sweep now covers every African country every week, in eight groups. Weekly work is
+  tracked in `logs/progress.md`, and a run that runs out of searches starts a continuation run
+  (up to 10 runs per weekly cycle).
+- Suspected duplicates: don't create a second record; add the news to the existing record and list
+  the pair under "Possible duplicates to check" for a LOCAN reviewer. Never merge on suspicion.
+- Possible duplicates to check now: P010 Mombwa solar and P012 Mumbwa solar (Zambia).

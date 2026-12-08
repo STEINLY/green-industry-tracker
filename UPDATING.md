@@ -33,13 +33,25 @@ GitHub Pages republishes within a few minutes.
      storage, green hydrogen/ammonia, lithium, copper, cobalt, nickel, manganese and graphite
      processing, fertiliser, agro-processing, EV and e-bus assembly, cement, cookstoves), and the
      key stage words (tender, financial close, groundbreaking, commissioning, PPA, MoU).
-   - **Country sweep.** Search every African country that already has projects in
-     `data/projects.json`, plus Egypt, Morocco, Algeria, Tunisia, South Africa, Nigeria, Ghana,
-     Côte d'Ivoire, Senegal, Kenya, Ethiopia, Tanzania, Uganda, Rwanda, Zambia, Zimbabwe,
-     Mozambique, Namibia, Botswana, Angola, DR Congo, Cameroon, Mauritania and Madagascar, every
-     week (for example "<country> solar MW", "<country> renewable energy project",
-     "<country> green hydrogen", "<country> mining processing plant"). Cover the remaining
-     countries over a four-week rotation, recording in the run log which ones you did.
+   - **Country sweep.** Search every African country, every week, in these eight groups:
+     - North: Egypt, Libya, Tunisia, Algeria, Morocco, Western Sahara
+     - East: Kenya, Ethiopia, Tanzania, Uganda, Rwanda, Burundi, South Sudan, Sudan, Somalia,
+       Djibouti, Eritrea
+     - Southern I: South Africa, Namibia, Botswana, Lesotho, Eswatini
+     - Southern II: Zambia, Zimbabwe, Malawi, Mozambique, Angola
+     - Central: DR Congo, Republic of the Congo, Gabon, Cameroon, Chad, Central African Republic,
+       Equatorial Guinea, São Tomé and Príncipe
+     - West I: Nigeria, Ghana, Côte d'Ivoire, Senegal, Togo, Benin
+     - West II: Mali, Burkina Faso, Niger, Guinea, Sierra Leone, Liberia, Gambia, Guinea-Bissau,
+       Cabo Verde, Mauritania
+     - Indian Ocean: Madagascar, Mauritius, Seychelles, Comoros
+
+     For each country run at least three searches across the sectors that apply (for example
+     "<country> solar MW", "<country> renewable energy project", "<country> green hydrogen",
+     "<country> mining processing plant", "<country> fertiliser plant"), in English and, for
+     French-, Portuguese- or Arabic-speaking countries, also in that language (for example
+     "<pays> centrale solaire", "<país> central solar"). Also check the national utility,
+     energy ministry or regulator news for the larger markets.
    - **Organisation sweep.** Check the news pages or recent news of the main utilities and
      agencies (for example KenGen, Eskom, NEA Egypt, MASEN/ONEE, Sonelgaz, ZESCO, ZESA, Ethiopian
      Electric Power, TANESCO, GDC), the development lenders (AfDB, IFC, World Bank, EBRD, BII,
@@ -55,6 +67,11 @@ GitHub Pages republishes within a few minutes.
    and earlier milestones from the original sources.
 4. **Match before adding.** For each item, check whether the project is already in
    `data/projects.json` (same country, same site or name, same developer, similar capacity).
+   **When you suspect a duplicate, err on the side of caution:** don't create a second record.
+   Search the project by name to settle it. If you still can't tell, add the news as a history
+   row on the existing record, and list the pair under "Possible duplicates to check" in the run
+   log and the report so a LOCAN reviewer can decide. Never merge or delete existing records on
+   suspicion alone.
    - Already there: add a `history.json` row, and update the project's `stage`, `finance_status`,
      `amount_usd_m`, `capacity`, `latest_completion`, `constraint` or `confidence` if the news
      changes them. Never move `planned_completion`: it is the first date reported. A later date
@@ -70,8 +87,10 @@ GitHub Pages republishes within a few minutes.
    prints `OK`. Read each warning:
    - "new actor without a type": add the right `actor_type` to that name in `data/actors.json`,
      then run again.
-   - "possible duplicate": merge the two if they are the same project. Keep the older
-     `project_id`, move its history rows over, and delete the other.
+   - "possible duplicate": merge the two only if the sources make clear they are the same
+     project (keep the older `project_id`, move its history rows over, and delete the other). If
+     they are clearly different (for example different sites), leave both. If you can't tell,
+     leave both and list the pair under "Possible duplicates to check" in the run log.
    - "point is just off the coast": fine if the place really is on the coast.
    Before committing, check completeness: for every article you used, confirm each project and
    fact you listed in step 3 is now in the data.
@@ -81,8 +100,31 @@ GitHub Pages republishes within a few minutes.
    `Weekly update to 2026-12-14: 6 new projects, 9 updates` and push. GitHub Pages republishes the
    site. On a long job, commit and push after each batch so work is not lost.
 8. **Report** in a few lines: the window covered, the new projects (name, country, stage), the
-   projects whose stage or finance changed, the new updates, which countries were swept, and
-   anything you were unsure of.
+   projects whose stage or finance changed, the new updates, which countries were swept, the
+   possible duplicates to check, and anything you were unsure of.
+
+## Progress file and continuation runs
+
+A full week's sweep needs more searches than one run allows (each run gets 200 web searches,
+shared by every agent it starts). So the work is tracked in `logs/progress.md`, and a run that
+doesn't finish starts another run to continue.
+
+- **Start of a weekly cycle.** If `logs/progress.md` has no open cycle, start one: write the
+  cycle's window (from `news_up_to` in `data/meta.json` to today, fixed for the whole cycle even
+  as later runs add news), a run counter, and an unticked box for each of: sector sweep, event
+  sweep, organisation sweep, and each of the eight country groups. If an earlier cycle still has
+  unticked boxes, finish those first with that cycle's window, then start the new cycle with its
+  window starting where the earlier one ended.
+- **During a run.** Keep count of searches. When starting research agents, give each one an
+  explicit search cap and keep the total at or below 170, so about 30 remain for checking.
+  Stop starting new research when the budget is nearly used. After each finished box: run
+  `build.py`, tick the box, add to the run log, commit and push.
+- **The fetch tool only opens links that have appeared in a search result.** To re-read a URL
+  already in the data, first search for its headline or site so the link shows up.
+- **End of a run.** Do the weekly boxes first, then `RETROSPECTIVE.md` parts if that file exists.
+  If any box is still unticked in either file, and this run ticked at least one box, and the
+  cycle has had fewer than 10 runs, start a continuation run (see the scheduled task's prompt).
+  Otherwise mark the cycle closed in `logs/progress.md`.
 
 ## Rules
 
