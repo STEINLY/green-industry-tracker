@@ -122,9 +122,14 @@ doesn't finish starts another run to continue.
 - **The fetch tool only opens links that have appeared in a search result.** To re-read a URL
   already in the data, first search for its headline or site so the link shows up.
 - **End of a run.** Do the weekly boxes first, then `RETROSPECTIVE.md` parts if that file exists.
-  If any box is still unticked in either file, and this run ticked at least one box, and the
-  cycle has had fewer than 10 runs, start a continuation run (see the scheduled task's prompt).
-  Otherwise mark the cycle closed in `logs/progress.md`.
+  If any box is still unticked in either file, and this run ticked at least one box, and it is
+  still Friday in Nairobi, start a continuation run (see the scheduled task's prompt). The weekly
+  run starts on Friday and keeps handing over to continuation runs through Friday until the work
+  is done or the week's usage limit is reached, so Saturday starts with a fresh limit. Otherwise
+  mark what's left in `logs/progress.md`; the next Friday run picks it up.
+- **Leads from earlier runs.** `logs/leads/` holds research notes from runs that stopped before
+  writing their findings into the data. Use them before searching again, verify each item, and
+  delete a leads folder once all of its items are recorded or rejected.
 
 ## Rules
 
