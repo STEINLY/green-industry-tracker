@@ -21,9 +21,16 @@ Open every distinct URL in `data/history.json`, `data/updates.json` and `data/pl
 read each article to the end. For each one, list every project it names with a capacity, place or
 developer, and every policy, target or tender. Add anything missing, following `UPDATING.md`.
 
-- [ ] A1 · URLs for projects P001–P030
-- [ ] A2 · URLs for projects P031–P060
-- [ ] A3 · URLs for projects P061 onwards, plus `updates.json` and `plans.json`
+- [ ] A1 · URLs for projects P001–P030 (partly done 2026-12-08: 14 of 24 re-read; still to open:
+  solarquarter P016 and P024, africa-energy-portal node/6745 P017, allafrica 202611040673 P018,
+  smartnewsliberia P020/P021, beninwebtv P022/P023, energy-news-network P025 and P027, ENR P004;
+  find the original Renewables Now stories behind P013 and P039)
+- [x] A2 · URLs for projects P031–P060 (2026-12-08; name searches still owed for Gerus, Sidi Bouzid,
+  Zimplats, Notsi and High Grand Falls)
+- [ ] A3 · URLs for projects P061 onwards, plus `updates.json` and `plans.json` (partly done
+  2026-12-08: Kenya Citizen Digital, ACWA/ACURE, Sahamco, TMIC, AFSIA, Green Economy Summit, DRC IAE,
+  Ghana budget and Zimbabwe lithium sources re-read; still to open: the P063–P080 source URLs, U01
+  full text, U03, U21, U23–U26 and the plans.json URLs)
 
 ## Part B · Country sweeps
 

@@ -41,3 +41,36 @@ organisations checked, what changed, and follow-ups for the next run.
   works are finished and in testing; confirm and move to Operating. P083 is called Olkaria VII with a
   June 2027 grid target. P023 Tengrela may be the same as Tongon Solaire 52 MWp at M'Bengué (EAIF and
   DEG, 20 Nov). Re-run the missing stage-word and event searches.
+
+## 2026-12-08 · retrospective part A2 (A1 and A3 partly done)
+- Searches: 60 (A1 21, A2 23, A3 16) plus about 110 pages opened. The run's shared limit of 200
+  searches ran out, and WebFetch would not open URLs that had not appeared in a search result, so A1
+  (10 of 24 URLs) and A3 (most P063–P080, updates and plans URLs) are unfinished; see `RETROSPECTIVE.md`.
+- Added 45 projects (P094–P138), 116 history rows and 21 updates (U41–U61). Highlights: Egypt Obelisk
+  1.1 GW solar, Shadwan 900 MW wind, Red Sea Wind Energy 650 MW, SANY 2 GW wind farm and turbine
+  factory, ACURE 600 MW solar; South Africa Oasis Mookodi, Aggeneis and Nieuwehoop batteries (separate
+  sites, so the "possible duplicate" warnings between them and P036 are expected), Ilikwa phase 1, Lion
+  Thorn, Notsi; Zambia EnerSynk, Itimpi II, Chisamba expansion; Zimbabwe Arcadia lithium sulphate,
+  Zimplats solar; DR Congo Inga 3, Kinsuka, Luapula, Kibombo, Wanie Rukula; eight Rwanda projects from
+  New Times round-ups; AFSIA 2026 winners; Green Economy Summit deal-book projects; Morocco Manara SAF.
+- Changed: P003 site (East Minya) and financiers; P004 financiers and first date; P009, P039 financiers;
+  P014 cost; P035, P036, P059 developers; P056–P059 finance Approved → Pledged (AfDB grants await Board
+  approval); P058 capacity; P061 cost; P062 stage and completion; P064 capacity and delay; P063 delay;
+  history dates corrected for P001, P008, P037, P051, P052, P053; P030 coordinates cleared.
+- Left out: Ras Ghareb 262.5 MW wind (operating since 2019, no new news); Karpowership 134 MW at Matadi
+  (thermal); Gasworld hydrogen items with no date; Endo lithium plant (Nigeria, unverified).
+- Unsure: AFSIA winners are assumed to be operating; P010 Mombwa and P012 Mumbwa (Zambia) may be the
+  same project; P047 Mapanzure is 100 MWp in one source and 50 MW in another; Rusizi III placed in Rwanda
+  though it is shared with Burundi and DR Congo.
+- Leads for parts B and C (found but not yet checked or recorded):
+  Algeria Sonelgaz 300 MW battery tender for P051–P053 (Algerie360, 2 Dec); Zambia United Solar 50 MW
+  Chilanga/Mapepe (Lusaka Times, 18 Nov), Chikuni hybrid solar, Itezhi-Tezhi 100 MW, Leopards Hill
+  250 MW (Globeleq), Mansa 50 MW, DZGM 100 MW hybrid, KS Eco 500 MW PPA, 312 MW distributed solar
+  programme; Angola Cabinda 90 MWp + 25 MWh solar; Tunisia Bazma/Kebili 350 MW; Morocco Noor PV
+  Multisites 350 MW and PowerCo–Gotion cathode plant in Kenitra; Senegal Tamba Solar 100 MWp; Egypt
+  Kemet 2 GW, Nefer Benban 200 MW, AMEA Nefertiti/Horus batteries, ACWA Suez 1.1 GW wind, Voltalia
+  Zafarana 869 MW, Sokhna green ammonia, UNDP 200 MW industrial solar; South Africa Eskom Green 2 GW
+  solar + 1 GW battery partner process, Tubatse pumped storage, Mogobe 103 MW and Red Sands 153 MW
+  batteries, Koruson 2; Namibia Diaz wind, Omburu battery, Baynes hydro; Zimbabwe Houyontong, Sunports;
+  Liberia Mount Coffee 20 MW solar, Lofa 4 MW; Côte d'Ivoire Kong, Dabakala, Niakaramandougou solar;
+  Ethiopia Corbetti and Aluto 10 MW geothermal; Comoros Karthala geothermal; Malawi Lilongwe e-bus plant.
