@@ -123,9 +123,10 @@ doesn't finish starts another run to continue.
   already in the data, first search for its headline or site so the link shows up.
 - **End of a run.** Do the weekly boxes first, then `RETROSPECTIVE.md` parts if that file exists.
   If any box is still unticked in either file, and this run ticked at least one box, and it is
-  still Friday in Nairobi, start a continuation run (see the scheduled task's prompt). The weekly
-  run starts on Friday and keeps handing over to continuation runs through Friday until the work
-  is done or the week's usage limit is reached, so Saturday starts with a fresh limit. Otherwise
+  still Friday in Nairobi (before midnight), start a continuation run (see the scheduled task's
+  prompt). The weekly run starts on Friday at about 9 pm Nairobi time and keeps handing over to
+  continuation runs until midnight, the work is done or the week's usage limit is reached, so
+  Saturday starts with a fresh limit. Otherwise
   mark what's left in `logs/progress.md`; the next Friday run picks it up.
 - **Leads from earlier runs.** `logs/leads/` holds research notes from runs that stopped before
   writing their findings into the data. Use them before searching again, verify each item, and
