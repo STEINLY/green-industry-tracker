@@ -386,13 +386,19 @@ dash.draw('map', {
     if (m.popInfo) m.popFill();
     const pts = sel.filter((r) => r.precision !== 'Admin level 0' && r.lat !== null && r.lon !== null);
     const mw = pts.filter((r) => r.unit === 'MW' && r.capacity !== null).map((r) => Number(r.capacity));
-    const rs = d3.scaleSqrt().domain([0, d3.max(mw) || 100]).range([3, Math.min(11, Math.max(8, W / 80))]);
+    const rs = d3.scaleSqrt().domain([0, d3.max(mw) || 100]).range([3, Math.min(11, Math.max(8, W / 80))]).clamp(true);
     const pick = dash.params().pick;
     const P = pts.map((r) => Object.assign({}, r, {
       _r: (r.unit === 'MW' && r.capacity !== null) ? rs(Number(r.capacity)) : 4,
       _w: r.project_id === pick ? 2.5 : (r.precision === 'Site' ? 0.8 : 1.2),
       _xy: proj([Number(r.lon), Number(r.lat)]),
     })).sort((a, b) => b._r - a._r);
+    // around a selected country or region, other projects matching the filters are drawn faintly for context
+    const CX = dash.data('sel_ctx');
+    const PC = (CX.status === 'ok' && CX.data ? CX.data : []).filter((r) => r.precision !== 'Admin level 0' && r.lat !== null && r.lon !== null)
+      .map((r) => Object.assign({}, r, {_ctx: true, _r: (r.unit === 'MW' && r.capacity !== null) ? rs(Number(r.capacity)) : 4, _w: 0.8, _xy: proj([Number(r.lon), Number(r.lat)])}))
+      .sort((a, b) => b._r - a._r);
+    const PALL = PC.concat(P);
     const feat = {};
     af.forEach((f) => { feat[f.properties.iso3] = f; });
     m.featOf = (iso3) => feat[iso3] || null;
@@ -408,7 +414,7 @@ dash.draw('map', {
     const rg = d3.scaleSqrt().domain([1, d3.max(grp, (d) => d.n) || 1]).range([11, Math.max(18, W / 28)]);
     m.wantAgg = () => m.state.k < AGG_K && grp.length > 1;
     const showPt = (ev, d) => {
-      m.tip.replaceChildren(RN.el('b', null, d.name), line(RN.place(d)), line(d.stage + ' · ' + RN.size(d)), line(d.sector), line('Click for stage history and sources'));
+      m.tip.replaceChildren(RN.el('b', null, d.name), line(RN.place(d)), line(d.stage + ' · ' + RN.size(d)), line(d.sector), line(d._ctx ? 'Outside the selected area · click for details' : 'Click for stage history and sources'));
       m.tip.hidden = false;
       place(m.tip, ev);
     };
@@ -430,9 +436,9 @@ dash.draw('map', {
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       m.svg.transition().duration(600).call(m.zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-cx, -cy));
     };
-    const zoomBox = (b, kmax) => {
+    const zoomBox = (b, kmax, fill) => {
       const dx = Math.max(b[1][0] - b[0][0], 1), dy = Math.max(b[1][1] - b[0][1], 1);
-      const k = Math.max(1, Math.min(kmax || 12, 0.85 * Math.min(W / dx, H / dy)));
+      const k = Math.max(1, Math.min(kmax || 12, (fill || 0.85) * Math.min(W / dx, H / dy)));
       const cx = (b[0][0] + b[1][0]) / 2, cy = (b[0][1] + b[1][1]) / 2;
       m.svg.transition().duration(600).call(m.zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-cx, -cy));
     };
@@ -440,9 +446,9 @@ dash.draw('map', {
       const agg = m.wantAgg();
       m.state.agg = agg;
       m.shade();
-      m.gPts.selectAll('circle').data(agg ? [] : P, (d) => d.project_id).join('circle')
+      m.gPts.selectAll('circle').data(agg ? [] : PALL, (d) => d.project_id).join('circle')
         .attr('cx', (d) => d._xy[0]).attr('cy', (d) => d._xy[1])
-        .style('fill', (d) => RN.color(d.sector)).style('fill-opacity', 0.88)
+        .style('fill', (d) => RN.color(d.sector)).style('fill-opacity', (d) => d._ctx ? 0.3 : 0.88).style('stroke-opacity', (d) => d._ctx ? 0.45 : 1)
         .style('stroke', (d) => (d.project_id === pick || d.precision !== 'Site') ? 'var(--color-fg)' : 'var(--color-panel)')
         .style('cursor', 'pointer').style('pointer-events', 'all')
         .on('pointerenter', showPt).on('pointermove', showPt)
@@ -450,7 +456,7 @@ dash.draw('map', {
         .on('click', (ev, d) => {
           ev.stopPropagation();
           const q = d3.pointer(ev, m.g.node());
-          const hits = P.filter((o) => Math.hypot(o._xy[0] - q[0], o._xy[1] - q[1]) * m.state.k <= o._r * m.zf() + 3);
+          const hits = PALL.filter((o) => Math.hypot(o._xy[0] - q[0], o._xy[1] - q[1]) * m.state.k <= o._r * m.zf() + 3);
           if (hits.length > 1) {
             m.popInfo = {kind: 'list', rows: hits};
             m.popAt = q;
@@ -539,15 +545,15 @@ dash.draw('map', {
     m.legFill();
     const zkey = (pp.country || '') + '#' + (pp.region || '');
     const zchanged = m.lastZ === undefined ? zkey !== '#' : m.lastZ !== zkey;
-    const tp = pick && pick !== m.lastPick && !m.fromMap ? P.find((d) => d.project_id === pick) : null;
+    const tp = pick && pick !== m.lastPick && !m.fromMap ? PALL.find((d) => d.project_id === pick) : null;
     if (tp) {
       const k = Math.max(m.state.k, 6);
       m.svg.transition().duration(600).call(m.zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-tp._xy[0], -tp._xy[1]));
     } else if (zchanged) {
       const rf = pp.region ? a1.find((f) => f.properties.key === pp.region) : null;
       const cf = pp.country ? feat[pp.country] : null;
-      if (rf) zoomBox(path.bounds(rf), 40);
-      else if (cf) zoomBox(path.bounds(cf), 24);
+      if (rf) zoomBox(path.bounds(rf), 30, 0.4);
+      else if (cf) zoomBox(path.bounds(cf), 20, 0.7);
       else m.svg.transition().duration(600).call(m.zoom.transform, d3.zoomIdentity);
     }
     m.lastZ = zkey;

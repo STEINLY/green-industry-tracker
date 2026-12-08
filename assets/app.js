@@ -69,6 +69,29 @@ dash.calc('sel', {
   },
 });
 
+dash.calc('sel_ctx', {
+  inputs: ['projects'],
+  title: 'Projects around the selected place',
+  description: 'When a country or region is selected: the projects outside it that match every other filter, drawn faintly on the map for context.',
+  fn: (projects) => {
+    const p = dash.params();
+    if ((!p.country && !p.region) || p.lens === 'clusters') return [];
+    const arr = (v) => Array.isArray(v) ? v : (v ? [v] : []);
+    const has = (list, v) => list.length === 0 || list.includes(v);
+    const sector = arr(p.sector), resource = arr(p.resource), stage = arr(p.stage), finance = arr(p.finance), conf = arr(p.confidence), delivery = arr(p.delivery), check = arr(p.check);
+    const since = p.since ? String(p.since) : '';
+    const names = (s) => String(s || '').split('; ');
+    const inside = (r) => (!p.country || r.iso3 === p.country) && (!p.region || (r.iso3 + '|' + r.admin1) === p.region);
+    let out = projects.filter((r) => !inside(r)
+      && has(sector, r.sector) && has(resource, r.resource) && has(stage, r.stage) && has(finance, r.finance_status) && has(conf, r.confidence) && has(check, r.validation)
+      && (!since || String(r.announced || '').slice(0, 4) >= since)
+      && (!p.actor || names(r.developer).includes(p.actor) || names(r.financier).includes(p.actor))
+      && (delivery.length === 0 || (delivery.includes('Delayed') && r.delayed === true)));
+    if (p.lens === 'bottlenecks') out = out.filter((r) => r.constraint || r.delayed === true || r.stage === 'Stalled or cancelled');
+    return out;
+  },
+});
+
 dash.calc('kpi', {
   inputs: ['sel', 'plans', 'projects'],
   title: 'Headline counts',
